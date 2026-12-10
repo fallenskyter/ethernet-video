@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пересвет: эффекты для видео</title>
+<meta name="description" content="Пересвет: онлайн-эффекты для видео. Растянутое разрешение, ухудшение качества, ч/б плёнка, датамош и пересвет. Всё работает в браузере.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💿%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,800;1,900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+  --ink:#f2f9ff; --muted:#b9d6f0; --navy:#041433; --aqua:#38d4ff; --blue:#1573e6; --silver:#d9e3ef;
+  --font:"Exo 2","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Share Tech Mono","Consolas","Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#041433}}
+:root[data-theme="dark"]{--navy:#041433}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;color:var(--ink);font-family:var(--font);line-height:1.5;min-height:100vh;
+  background:
+   radial-gradient(ellipse at 20% 0%,rgba(120,220,255,.55) 0,transparent 45%),
+   radial-gradient(ellipse at 90% 80%,rgba(30,140,255,.5) 0,transparent 50%),
+   linear-gradient(165deg,#03102b 0%,#0a3a9a 38%,#1b86e0 62%,#0a2f80 100%) fixed}
+body::before{content:"";position:fixed;inset:-6%;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='white' stop-opacity='0'/><stop offset='.5' stop-color='white' stop-opacity='.6'/><stop offset='1' stop-color='white' stop-opacity='0'/></linearGradient></defs><path fill='white' fill-opacity='.07' d='M0 560 C300 420 500 740 800 580 S1300 420 1600 540 L1600 900 L0 900Z'/><path fill='white' fill-opacity='.06' d='M0 640 C300 520 560 800 860 660 S1320 520 1600 620 L1600 900 L0 900Z'/><g fill='none' stroke='url(%23g)' stroke-width='1.5'><path d='M0 520 C300 380 500 700 800 540 S1300 380 1600 500'/><path d='M0 540 C300 400 520 720 820 560 S1300 400 1600 520'/><path d='M0 560 C300 420 540 740 840 580 S1300 420 1600 540'/><path d='M0 330 C260 240 520 420 820 320 S1340 220 1600 300'/><path d='M0 350 C260 260 540 440 840 340 S1340 240 1600 320'/></g></svg>") center/cover no-repeat;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-2%) scale(1.02)}to{transform:translateX(2%) scale(1.06)}}
+main{max-width:940px;margin:16px auto;padding:20px 20px 40px;position:relative;border:1px solid rgba(255,255,255,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 30%);}
+main::before,main::after{position:absolute;font-family:var(--mono);color:#fff;opacity:.8;font-size:1rem;line-height:1}
+main::before{content:"✚";left:-8px;top:-9px}
+main::after{content:"✚";right:-8px;bottom:-9px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.5);padding-bottom:8px;margin-bottom:26px;text-transform:uppercase}
+.topbar .bars{flex:1;min-width:60px;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 2px,transparent 2px 5px,rgba(255,255,255,.75) 5px 6px,transparent 6px 10px)}
+h1{font-family:var(--font);font-style:italic;font-weight:900;font-size:clamp(2.8rem,13vw,6.4rem);line-height:1;margin:0 0 6px;text-transform:uppercase;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 0%,#eaf4ff 40%,#8aa3bd 52%,#dfeaf6 70%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(70,200,255,.85)) drop-shadow(0 3px 0 rgba(0,40,110,.6));display:inline-block}
+.tag{display:inline-block;margin:0 0 16px;padding:3px 14px;border-radius:999px;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#05234d;
+  background:linear-gradient(180deg,#fff,#cfe3f7 50%,#aac6e6 52%,#e5f1fc);border:1px solid #fff;box-shadow:0 0 12px rgba(120,220,255,.7)}
+.lead{color:var(--muted);margin:0 0 28px;max-width:56ch;font-size:1.02rem}
+.glass,.drop,fieldset,.result{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.65);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 30px rgba(0,20,80,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.drop{padding:30px 18px;text-align:center;cursor:pointer;border-style:dashed;border-width:2px;transition:box-shadow .2s,transform .2s}
+.drop::before{content:"";display:block;width:70px;height:70px;margin:0 auto 12px;border-radius:50%;
+  background:radial-gradient(circle,#0b2a66 0 9px,#fff 10px 13px,transparent 14px),conic-gradient(#e8f3ff,#9fd6ff,#ffd9f2,#c9f7e5,#e8f3ff,#9fd6ff,#fff3c4,#e8f3ff);
+  box-shadow:0 0 22px rgba(120,220,255,.9),inset 0 0 0 2px rgba(255,255,255,.9);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop:hover,.drop.over,.drop:focus-visible{box-shadow:inset 0 1px 0 #fff,0 0 34px rgba(100,220,255,.9);transform:translateY(-2px);outline:none}
+.drop b{display:block;font-size:1.35rem;font-weight:800;font-style:italic;text-transform:uppercase;margin-bottom:2px}
+.drop span{color:var(--muted);font-size:.92rem}
+.stage{display:none;margin-top:30px}
+.stage.on{display:block}
+.view{position:relative;background:#000;border:12px solid #0a0d14;border-radius:20px;line-height:0;overflow:hidden;
+  box-shadow:0 0 0 2px #8fa6c0,0 0 0 3px #fff,0 16px 40px rgba(0,10,50,.6),0 0 40px rgba(80,200,255,.35)}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 32%,transparent 32.2%)}
+canvas,.view video{width:100%;height:auto;max-height:70vh;display:block;background:#000}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin:18px 0}
+label{display:block;font-size:.9rem;font-weight:600}
+label output{font-family:var(--mono);font-weight:400;color:#7be4ff;margin-left:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:2px 0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(180deg,#021433,#0a3070);box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.5)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(180deg,#021433,#0a3070);box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.5)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 35% 30%,#fff 0,#9fe8ff 35%,#1ea4e8 75%);box-shadow:0 0 10px rgba(80,210,255,.9)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 35% 30%,#fff 0,#9fe8ff 35%,#1ea4e8 75%);box-shadow:0 0 10px rgba(80,210,255,.9)}
+input[type=checkbox]{accent-color:#2ec8ff;width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+button,.btn{font-family:var(--font);font-weight:800;font-style:italic;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-decoration:none;display:inline-block;cursor:pointer;
+  padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,50,120,.8);
+  background:linear-gradient(180deg,#9aefff 0,#2db6f0 48%,#0a82d6 52%,#3cc8f8 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(0,60,160,.55),0 0 16px rgba(70,200,255,.55);transition:filter .12s,transform .08s}
+button:hover,.btn:hover{filter:brightness(1.12)}
+button:active,.btn:active{transform:translateY(1px) scale(.99);filter:brightness(.95)}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ghost{color:#0b2a55;text-shadow:none;background:linear-gradient(180deg,#fff 0,#d6e2ef 48%,#adbfd3 52%,#e9f1f9 100%);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(0,30,90,.45)}
+button:disabled{opacity:.5;cursor:default}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.presets button{padding:8px 18px;font-size:.78rem}
+.scrub{margin-top:16px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 20px;margin:22px 0 18px;counter-reset:sec}
+.groups .controls{margin:0;grid-template-columns:1fr}
+fieldset{margin:0;min-width:0;padding:22px 16px 16px;counter-increment:sec}
+legend{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#05234d;padding:2px 14px;border-radius:999px;border:1px solid #fff;
+  background:linear-gradient(180deg,#fff,#cfe3f7 50%,#aac6e6 52%,#e5f1fc)}
+legend::before{content:counter(sec,decimal-leading-zero) " ▸ ";color:#1573e6}
+select{font:inherit;width:100%;padding:8px 12px;border-radius:10px;border:1px solid #fff;margin-top:4px;color:#0b2a55;font-weight:600;
+  background:linear-gradient(180deg,#fff,#dbe8f5)}
+select:focus-visible{outline:3px solid var(--aqua)}
+.chk{display:flex;gap:10px;align-items:center}
+.bar{height:16px;border-radius:99px;margin-top:18px;display:none;background:linear-gradient(180deg,#021433,#0a3070);border:1px solid #fff;box-shadow:inset 0 2px 4px #000;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(180deg,#b5f4ff 0,#35c3f7 48%,#0b86d9 52%,#4fd2ff 100%);box-shadow:0 0 12px rgba(80,210,255,.9)}
+.msg{color:var(--muted);font-family:var(--mono);font-size:.85rem;margin:12px 0 0;min-height:1.4em}
+.msg.err{color:#ff9a9a}
+.result{display:none;margin-top:30px;padding:20px}
+.result.on{display:block}
+.result h2{margin:0 0 14px;font-style:italic;font-weight:900;font-size:1.8rem;text-transform:uppercase;text-shadow:0 0 14px rgba(80,210,255,.9)}
+.result h2::before{content:"✔ ";color:#7dffb0}
+.result video{width:100%;max-height:60vh;background:#000;margin-bottom:16px;border-radius:12px;border:2px solid #fff}
+.foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.5);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.foot .code{width:150px;height:34px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 9px,#fff 9px 12px,transparent 12px 14px,#fff 14px 15px,transparent 15px 18px)}
+.foot p{margin:0;flex:1;min-width:220px}
+@media (prefers-reduced-motion:reduce){body::before,.drop::before{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar"><span>VFX-2005 ▸ Portable Video Effect System</span><span class="bars" aria-hidden="true"></span><span>Ver 1.00 ✦ Made in browser</span></div>
+  <h1>Пересвет</h1>
+  <br><span class="tag">Video FX ▸ ломай кадр · растягивай · лови пересвет</span>
+  <p class="lead">Закинь видео и собери эффект: сузь кадр, сделай «вебкамерное» качество, а концовку пусти в пиксели-блоки, пересвет и белую вспышку. Всё считается у тебя в браузере, видео никуда не загружается.</p>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Выбрать видео">
+    <b>Перетащи видео сюда</b>
+    <span>или нажми, чтобы выбрать файл (лучше 5–15 секунд)</span>
+    <input type="file" id="file" accept="video/*" hidden>
+  </div>
+
+  <section class="stage" id="stage">
+    <div class="view"><canvas id="cv"></canvas></div>
+    <div class="presets">
+      <button class="ghost" data-preset="webcam">Вебкамера 2000-х</button>
+      <button class="ghost" data-preset="film">Ч/Б плёнка с бликами</button>
+      <button class="ghost" data-preset="end">Только пересвет в конце</button>
+      <button class="ghost" data-preset="reset">Сбросить</button>
+    </div>
+    <label class="scrub">Кадр для превью <input type="range" id="scrub" min="0" max="1000" value="0"></label>
+    <div class="groups">
+      <fieldset><legend>Кадр</legend><div class="controls">
+        <label>Быстрый выбор растянутого разрешения
+          <select id="stretchPre"><option value="">— выбрать —</option><option value="1080">1440×1080 (4:3)</option><option value="960">1280×960 (4:3)</option><option value="768">1024×768 (4:3)</option><option value="600">800×600 (4:3)</option><option value="480">640×480 (4:3)</option></select></label>
+        <label>Форма картинки
+          <select id="shape"><option value="orig">Как в исходнике</option><option value="4:3">4:3 (уже)</option><option value="1:1">1:1 (квадрат)</option><option value="3:4">3:4</option><option value="9:16">9:16 (вертикаль)</option></select></label>
+        <label>Как поместить
+          <select id="fit"><option value="fill">Растянуть на весь кадр (без полос)</option><option value="stretch">Сжать всё видео (с полосами)</option><option value="crop">Обрезать края (с полосами)</option></select></label>
+        <label class="chk"><input type="checkbox" id="trim"> Убрать чёрные полосы (обрезать холст)</label>
+        <label>Разрешение (высота)
+          <select id="res"><option value="orig">Оригинал (до 1080)</option><option value="1080">1080p</option><option value="960">960p</option><option value="768">768p</option><option value="720">720p</option><option value="600">600p</option><option value="480">480p</option><option value="360">360p</option><option value="240">240p</option><option value="144">144p</option></select></label>
+        <label>Кадров в секунду
+          <select id="fps"><option value="30">30</option><option value="24">24</option><option value="15">15</option><option value="10">10</option></select></label>
+      </div></fieldset>
+      <fieldset><legend>Ухудшение качества</legend><div class="controls">
+        <label>Чёткость <output></output><input type="range" id="q" min="5" max="100" step="5" value="100"></label>
+        <label>Шум <output></output><input type="range" id="noise" min="0" max="100" step="5" value="0"></label>
+        <label>Глубина цвета <output></output><input type="range" id="lv" min="3" max="64" step="1" value="64"></label>
+        <label>Размытие <output></output><input type="range" id="soft" min="0" max="3" step="0.25" value="0"></label>
+        <label>Контраст % <output></output><input type="range" id="con" min="60" max="220" step="5" value="100"></label>
+        <label>Насыщенность % <output></output><input type="range" id="sat" min="0" max="300" step="10" value="100"></label>
+        <label class="chk"><input type="checkbox" id="sharp"> Крупные чёткие пиксели</label>
+      </div></fieldset>
+      <fieldset><legend>Плёнка и свет</legend><div class="controls">
+        <label>Чёрно-белое % <output></output><input type="range" id="gray" min="0" max="100" step="5" value="0"></label>
+        <label>Виньетка (тёмные углы) <output></output><input type="range" id="vig" min="0" max="100" step="5" value="0"></label>
+        <label>Призраки (наложение кадров) <output></output><input type="range" id="ghost" min="0" max="100" step="5" value="0"></label>
+        <label>Блики и шестиугольники <output></output><input type="range" id="flare" min="0" max="100" step="5" value="0"></label>
+      </div></fieldset>
+      <fieldset><legend>Эффект в конце</legend><div class="controls">
+        <label class="chk"><input type="checkbox" id="endOn" checked> Включить датамош и пересвет</label>
+        <label>Секунд с конца <output></output><input type="range" id="sec" min="0.5" max="5" step="0.5" value="2"></label>
+        <label>Сила <output></output><input type="range" id="pow" min="0.3" max="1.8" step="0.1" value="1"></label>
+        <label>Размер блоков <output></output><input type="range" id="blk" min="8" max="64" step="4" value="24"></label>
+      </div></fieldset>
+    </div>
+    <div class="row">
+      <button id="go">Сделать эффект</button>
+      <button class="ghost" id="prev">Показать превью</button>
+    </div>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="result" id="result">
+    <h2>Complete / Готово</h2>
+    <video id="out" controls playsinline></video>
+    <a class="btn" id="dl" download>Скачать видео</a>
+  </section>
+  <footer class="foot"><span class="code" aria-hidden="true"></span><p>© 2005 Пересвет ✚ Видео обрабатывается только в твоём браузере ✚ Данные никуда не передаются ✚ Не бросать в воду</p></footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var drop=$('drop'),file=$('file'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+  var msg=$('msg'),bar=$('bar'),fill=$('fill'),go=$('go'),prevBtn=$('prev'),scrub=$('scrub');
+  var video=document.createElement('video');video.playsInline=true;video.preload='auto';
+  var fileName='video',busy=false,url=null,audioDest=null,L=null;
+  var prev=document.createElement('canvas'),pctx=prev.getContext('2d');
+  var glow=document.createElement('canvas'),gctx=glow.getContext('2d');
+  var echo=document.createElement('canvas'),ectx=echo.getContext('2d');
+  var lo=document.createElement('canvas'),lctx=lo.getContext('2d',{willReadFrequently:true});
+  var canFilter='filter' in ctx;
+  var DEF={shape:'orig',fit:'fill',trim:false,res:'orig',fps:'30',q:100,noise:0,lv:64,soft:0,con:100,sat:100,sharp:false,gray:0,vig:0,ghost:0,flare:0,endOn:true,sec:2,pow:1,blk:24};
+  var PRE={
+    webcam:{shape:'4:3',fit:'fill',trim:false,res:'480',fps:'30',q:55,noise:25,lv:20,soft:0.5,con:140,sat:150,sharp:false,endOn:false},
+    film:{shape:'orig',fit:'fill',res:'720',q:85,noise:15,lv:64,soft:0.5,con:140,sat:100,gray:100,vig:75,ghost:40,flare:65,endOn:false},
+    end:{shape:'orig',res:'orig',q:100,noise:0,lv:64,soft:0,con:100,sat:100,endOn:true}
+  };
+
+  function get(){
+    var o={};
+    Object.keys(DEF).forEach(function(k){var e=$(k);o[k]=e.type==='checkbox'?e.checked:(e.type==='range'?+e.value:e.value)});
+    return o;
+  }
+  function set(vals){
+    Object.keys(vals).forEach(function(k){var e=$(k);if(e.type==='checkbox')e.checked=vals[k];else e.value=vals[k]});
+    labels();
+  }
+  function labels(){
+    document.querySelectorAll('input[type=range]').forEach(function(r){
+      var o=r.parentNode.querySelector('output');if(o)o.textContent=r.value;
+    });
+  }
+  function say(t,err){msg.textContent=t;msg.className='msg'+(err?' err':'')}
+
+  document.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-preset');
+      set(Object.assign({},DEF,k==='reset'?{}:PRE[k]));
+      layout();redraw();
+    });
+  });
+  document.querySelectorAll('.groups input,.groups select').forEach(function(e){
+    e.addEventListener('input',function(){labels();layout();redraw()});
+    e.addEventListener('change',function(){labels();layout();redraw()});
+  });
+  $('stretchPre').addEventListener('change',function(){
+    var v=this.value;if(!v)return;
+    set({shape:'4:3',fit:'fill',res:v});layout();redraw();
+  });
+  scrub.addEventListener('input',function(){if(!busy&&video.duration)video.currentTime=scrub.value/1000*video.duration});
+  labels();
+
+  drop.addEventListener('click',function(){file.click()});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+  ['dragenter','dragover'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+  file.addEventListener('change',function(){if(file.files[0])load(file.files[0])});
+
+  function load(f){
+    fileName=f.name.replace(/\.[^.]+$/,'');
+    if(url)URL.revokeObjectURL(url);
+    url=URL.createObjectURL(f);video.src=url;
+    $('result').classList.remove('on');
+    video.onloadedmetadata=function(){
+      stage.classList.add('on');layout();
+      video.currentTime=Math.max(0,video.duration-1);
+      scrub.value=1000*(video.currentTime/video.duration);
+      say('Длина: '+video.duration.toFixed(1)+' с. Настрой эффекты и нажми «Сделать эффект».');
+    };
+    video.onseeked=function(){redraw()};
+    video.onerror=function(){say('Не удалось открыть этот файл. Попробуй mp4 или mov.',true)};
+  }
+
+  var ev=function(n){return Math.max(2,Math.round(n/2)*2)};
+  function layout(){
+    if(!video.videoWidth)return;
+    var o=get(),vw=video.videoWidth,vh=video.videoHeight,vA=vw/vh;
+    var pA=o.shape==='orig'?vA:{'4:3':4/3,'1:1':1,'3:4':3/4,'9:16':9/16}[o.shape];
+    var fill=o.fit==='fill',cA=fill?vA:(o.trim?pA:Math.max(vA,pA));
+    var h=o.res==='orig'?Math.min(vh,1080):+o.res;
+    var cw=ev(h*cA),ch=ev(h),pw,ph;
+    if(pA>=cA){pw=cw;ph=cw/pA}else{ph=ch;pw=ch*pA}
+    var sx=0,sy=0,sw=vw,sh=vh;
+    if(o.fit==='crop'||fill){
+      if(vA>pA){sw=vh*pA;sx=(vw-sw)/2}else{sh=vw/pA;sy=(vh-sh)/2}
+    }
+    if(fill){pw=cw;ph=ch}
+    L={fill:fill,pA:pA,cw:cw,ch:ch,px:Math.round((cw-pw)/2),py:Math.round((ch-ph)/2),pw:Math.round(pw),ph:Math.round(ph),sx:sx,sy:sy,sw:sw,sh:sh};
+    if(cv.width!==cw||cv.height!==ch){cv.width=prev.width=echo.width=cw;cv.height=prev.height=echo.height=ch;glow.width=Math.max(2,cw>>3);glow.height=Math.max(2,ch>>3)}
+  }
+
+  function base(o){
+    var W=L.cw,H=L.ch;
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    var q=o.q/100,lw=Math.max(8,Math.round(L.pw*q)),lh=Math.max(8,Math.round(L.ph*q));
+    if(L.fill){lw=Math.max(8,Math.round(lh*L.pA))}
+    if(lo.width!==lw||lo.height!==lh){lo.width=lw;lo.height=lh}
+    lctx.imageSmoothingEnabled=true;
+    lctx.drawImage(video,L.sx,L.sy,L.sw,L.sh,0,0,lw,lh);
+    if(o.noise>0||o.lv<64){
+      var d=lctx.getImageData(0,0,lw,lh),a=d.data,n=o.noise*2.55,step=256/o.lv,pst=o.lv<64;
+      for(var i=0;i<a.length;i+=4){
+        var nz=n?(Math.random()-.5)*n:0;
+        for(var c=0;c<3;c++){
+          var v=a[i+c]+nz;
+          if(pst)v=Math.floor(v/step)*step+step/2;
+          a[i+c]=v<0?0:v>255?255:v;
+        }
+      }
+      lctx.putImageData(d,0,0);
+    }
+    ctx.imageSmoothingEnabled=!o.sharp;
+    if(canFilter){
+      var f='';
+      if(o.gray>0)f+='grayscale('+o.gray+'%) ';
+      if(o.con!==100)f+='contrast('+o.con+'%) ';
+      if(o.sat!==100)f+='saturate('+o.sat+'%) ';
+      if(o.soft>0)f+='blur('+o.soft+'px)';
+      ctx.filter=f||'none';
+    }
+    ctx.drawImage(lo,0,0,lw,lh,L.px,L.py,L.pw,L.ph);
+    if(canFilter)ctx.filter='none';
+    ctx.imageSmoothingEnabled=true;
+  }
+
+  function post(o,st,tAbs){
+    var W=L.cw,H=L.ch;
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    if(o.ghost>0){
+      if(st.echoHas){ctx.globalAlpha=o.ghost/100*.7;ctx.drawImage(echo,0,0);ctx.globalAlpha=1}
+      ectx.drawImage(cv,0,0);st.echoHas=true;
+    }
+    if(o.vig>0){
+      var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.25,W/2,H/2,Math.max(W,H)*.75);
+      g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+Math.min(1,o.vig/100*1.1)+')');
+      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    }
+    if(o.flare>0){
+      var a=o.flare/100,lx=W*(.62+.22*Math.sin(tAbs*.8)),ly=H*(.5+.14*Math.cos(tAbs*.55)),cx=W/2,cy=H/2;
+      ctx.globalCompositeOperation='screen';
+      var g2=ctx.createRadialGradient(lx,ly,0,lx,ly,H*.16);
+      g2.addColorStop(0,'rgba(255,255,255,'+a+')');g2.addColorStop(.25,'rgba(255,255,255,'+a*.35+')');g2.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g2;ctx.fillRect(lx-H*.2,ly-H*.2,H*.4,H*.4);
+      ctx.save();ctx.translate(lx,ly);ctx.scale(1,.04);
+      var g3=ctx.createRadialGradient(0,0,0,0,0,W*.35);
+      g3.addColorStop(0,'rgba(255,255,255,'+a*.8+')');g3.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g3;ctx.fillRect(-W*.35,-W*.35,W*.7,W*.7);ctx.restore();
+      var ks=[-.4,.35,.75,1.25,1.7];
+      for(var k=0;k<ks.length;k++){
+        var x=lx+(cx-lx)*ks[k]*1.4,y=ly+(cy-ly)*ks[k]*1.4,r=H*(.035+.03*((k*37)%5)/5+.02*k);
+        ctx.beginPath();
+        for(var q=0;q<6;q++){var an=Math.PI/3*q+.3,px=x+Math.cos(an)*r,py=y+Math.sin(an)*r;q?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+        ctx.closePath();
+        ctx.fillStyle='rgba(255,255,255,'+a*.14+')';ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,'+a*.28+')';ctx.lineWidth=2;ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+
+  function render(tAbs,st){
+    var o=st.o,W=L.cw,H=L.ch,dur=video.duration;
+    base(o);
+    post(o,st,tAbs);
+    if(!o.endOn)return;
+    var t=(tAbs-(dur-st.sec))/st.sec;
+    if(t<0)return;
+    t=Math.min(1,t);
+    var B=Math.max(8,Math.round(o.blk*H/720)),cols=Math.ceil(W/B),rows=Math.ceil(H/B);
+    if(!st.sx||st.sx.length!==cols*rows){st.sx=new Int16Array(cols*rows);st.sy=new Int16Array(cols*rows)}
+    var pStale=Math.min(.9,(.1+.55*t)*o.pow),i=0;
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++,i++){
+      if(Math.random()<.25){st.sx[i]=Math.round((Math.random()*2-1)*B);st.sy[i]=Math.round((Math.random()*2-1)*B)}
+      if(st.has&&Math.random()<pStale)ctx.drawImage(prev,c*B+st.sx[i],r*B+st.sy[i],B,B,c*B,r*B,B,B);
+    }
+    pctx.drawImage(cv,0,0);st.has=true;
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=Math.min(1,.4*Math.pow(t,1.5)*o.pow);
+    ctx.drawImage(prev,0,0);
+    gctx.drawImage(cv,0,0,glow.width,glow.height);
+    ctx.globalCompositeOperation='screen';
+    ctx.globalAlpha=Math.min(1,(.35+.5*t)*o.pow);
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(glow,0,0,W,H);
+    ctx.globalAlpha=.12*t;ctx.fillStyle='#3a6fb8';ctx.fillRect(0,0,W,H);
+    var left=dur-tAbs;
+    if(left<.3){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(1,1-left/.3);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)}
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+
+  function mkState(){var o=get();return {o:o,sec:Math.min(o.sec,video.duration||o.sec),has:false}}
+  function redraw(){if(busy||!video.duration||!L||video.readyState<2)return;render(video.currentTime,mkState())}
+
+  function run(record){
+    if(busy||!video.duration)return;
+    busy=true;go.disabled=prevBtn.disabled=true;
+    $('result').classList.remove('on');
+    layout();
+    var st=mkState(),rec=null,chunks=[],mime='',done=false;
+    var started=function(){
+      if(record){
+        var stream=cv.captureStream(+st.o.fps);
+        try{
+          var AC=window.AudioContext||window.webkitAudioContext;
+          if(!audioDest){var ac=new AC();var sn=ac.createMediaElementSource(video);audioDest=ac.createMediaStreamDestination();sn.connect(audioDest);audioDest.ctx=ac}
+          if(audioDest.ctx.state==='suspended')audioDest.ctx.resume();
+          audioDest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
+        }catch(e){}
+        var opts=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+        for(var k=0;k<opts.length;k++){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(opts[k])){mime=opts[k];break}}
+        if(!window.MediaRecorder||!mime){busy=false;go.disabled=prevBtn.disabled=false;say('Этот браузер не умеет записывать видео. Открой страницу в Chrome или Edge.',true);return}
+        rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.min(12e6,Math.max(2e6,L.cw*L.ch*8))});
+        rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+        rec.onstop=function(){
+          var ext=mime.indexOf('mp4')>-1?'mp4':'webm';
+          var blob=new Blob(chunks,{type:mime.split(';')[0]}),u=URL.createObjectURL(blob);
+          $('out').src=u;$('dl').href=u;$('dl').download=fileName+'_mosh.'+ext;
+          $('result').classList.add('on');$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+          say(ext==='webm'?'Готово. Файл в webm: если CapCut его не берёт, открой сайт в Chrome, там сохраняется mp4.':'Готово.');
+        };
+        rec.start(250);
+      }
+      bar.style.display='block';say(record?'Записываю… это займёт столько же, сколько длится видео. Не переключай вкладку.':'Превью…');
+      video.muted=!record;video.play();loop();
+    };
+    var loop=function(){
+      if(done)return;
+      if(video.ended)return finish();
+      render(video.currentTime,st);
+      fill.style.width=(video.currentTime/video.duration*100)+'%';
+      if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(loop);else requestAnimationFrame(loop);
+    };
+    var finish=function(){
+      if(done)return;done=true;
+      render(video.duration,st);
+      setTimeout(function(){
+        if(rec&&rec.state!=='inactive')rec.stop();
+        video.pause();bar.style.display='none';fill.style.width='0';
+        busy=false;go.disabled=prevBtn.disabled=false;
+        if(!record)say('Превью готово. Если нравится, жми «Сделать эффект».');
+      },200);
+    };
+    video.onended=finish;
+    var onSeek=function(){video.removeEventListener('seeked',onSeek);started()};
+    if(video.currentTime===0){started()}else{video.addEventListener('seeked',onSeek);video.currentTime=0}
+  }
+
+  go.addEventListener('click',function(){run(true)});
+  prevBtn.addEventListener('click',function(){run(false)});
+})();
+</script>
+</body>
+</html>
